@@ -75,7 +75,7 @@ enum GetAnalyticsReportTool {
         client: AppStoreConnectClient
     ) async throws -> CallTool.Result {
         guard let appId = arguments?["appId"]?.stringValue else {
-            return .init(content: [.text("Error: appId is required")], isError: true)
+            return .init(content: [.text(text: "Error: appId is required", annotations: nil, _meta: nil)], isError: true)
         }
 
         let categoryStr = arguments?["category"]?.stringValue ?? "APP_STORE_ENGAGEMENT"
@@ -101,7 +101,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "Error: Invalid category '\(categoryStr)'. Must be one of: APP_USAGE, APP_STORE_ENGAGEMENT, COMMERCE, FRAMEWORK_USAGE, PERFORMANCE"
+                        text: "Error: Invalid category '\(categoryStr)'. Must be one of: APP_USAGE, APP_STORE_ENGAGEMENT, COMMERCE, FRAMEWORK_USAGE, PERFORMANCE", annotations: nil, _meta: nil
                     )
                 ], isError: true)
         }
@@ -118,7 +118,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "Error: Invalid granularity '\(granularityStr)'. Must be one of: DAILY, WEEKLY, MONTHLY"
+                        text: "Error: Invalid granularity '\(granularityStr)'. Must be one of: DAILY, WEEKLY, MONTHLY", annotations: nil, _meta: nil
                     )
                 ], isError: true)
         }
@@ -139,7 +139,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "Error: No active analytics report request found. Run setup_analytics_reports first to enable analytics collection."
+                        text: "Error: No active analytics report request found. Run setup_analytics_reports first to enable analytics collection.", annotations: nil, _meta: nil
                     )
                 ], isError: true)
         }
@@ -156,7 +156,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "No reports available in category '\(categoryStr)'. Data may still be processing (can take 24-48 hours after setup)."
+                        text: "No reports available in category '\(categoryStr)'. Data may still be processing (can take 24-48 hours after setup).", annotations: nil, _meta: nil
                     )
                 ])
         }
@@ -179,7 +179,7 @@ enum GetAnalyticsReportTool {
             ]
             let json = try JSONSerialization.data(
                 withJSONObject: result, options: [.prettyPrinted, .sortedKeys])
-            return .init(content: [.text(String(data: json, encoding: .utf8) ?? "{}")])
+            return .init(content: [.text(text: String(data: json, encoding: .utf8) ?? "{}", annotations: nil, _meta: nil)])
         }
 
         // Step 3: Find the matching report by name
@@ -192,7 +192,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "Error: Report '\(reportName)' not found in category '\(categoryStr)'. Available reports: \(available.joined(separator: ", "))"
+                        text: "Error: Report '\(reportName)' not found in category '\(categoryStr)'. Available reports: \(available.joined(separator: ", "))", annotations: nil, _meta: nil
                     )
                 ], isError: true)
         }
@@ -220,7 +220,7 @@ enum GetAnalyticsReportTool {
             return .init(
                 content: [
                     .text(
-                        "No report instances found for granularity '\(granularityStr)'. Try a different granularity, or wait: instances appear 24-48 hours after setup."
+                        text: "No report instances found for granularity '\(granularityStr)'. Try a different granularity, or wait: instances appear 24-48 hours after setup.", annotations: nil, _meta: nil
                     )
                 ], isError: true)
         }
@@ -232,7 +232,7 @@ enum GetAnalyticsReportTool {
                 return .init(
                     content: [
                         .text(
-                            "No instance with processingDate '\(dateStr)' for granularity '\(granularityStr)'. Available processing dates (newest first): \(sample)\(availableDates.count > 15 ? ", …" : "")"
+                            text: "No instance with processingDate '\(dateStr)' for granularity '\(granularityStr)'. Available processing dates (newest first): \(sample)\(availableDates.count > 15 ? ", …" : "")", annotations: nil, _meta: nil
                         )
                     ], isError: true)
             }
@@ -251,7 +251,7 @@ enum GetAnalyticsReportTool {
 
         guard !segmentURLs.isEmpty else {
             return .init(
-                content: [.text("Error: No downloadable segments found for this report instance.")],
+                content: [.text(text: "Error: No downloadable segments found for this report instance.", annotations: nil, _meta: nil)],
                 isError: true)
         }
 
@@ -262,7 +262,7 @@ enum GetAnalyticsReportTool {
         for (index, url) in segmentURLs.enumerated() {
             guard let text = try await downloadText(from: url) else {
                 return .init(
-                    content: [.text("Error: Could not decode report segment \(index + 1) of \(segmentURLs.count) as text.")],
+                    content: [.text(text: "Error: Could not decode report segment \(index + 1) of \(segmentURLs.count) as text.", annotations: nil, _meta: nil)],
                     isError: true)
             }
             let parsed = CSVParser.parse(text)
@@ -305,7 +305,7 @@ enum GetAnalyticsReportTool {
         } else {
             switch aggregate(headers: headers, rows: rows, groupBy: groupBy, sum: requestedSums) {
             case .failure(let message):
-                return .init(content: [.text("Error: \(message)")], isError: true)
+                return .init(content: [.text(text: "Error: \(message)", annotations: nil, _meta: nil)], isError: true)
             case .success(let agg):
                 result["groupBy"] = groupBy
                 result["sum"] = agg.sumColumns
@@ -323,7 +323,7 @@ enum GetAnalyticsReportTool {
         let json = try JSONSerialization.data(
             withJSONObject: result, options: [.prettyPrinted, .sortedKeys])
         let text = String(data: json, encoding: .utf8) ?? "{}"
-        return .init(content: [.text(text)])
+        return .init(content: [.text(text: text, annotations: nil, _meta: nil)])
     }
 
     // MARK: - Helpers

@@ -125,7 +125,7 @@ All write tools support `dryRun: true` and return old/new values for confirmatio
 
 ## Key Dependencies
 
-- `MCP` from [modelcontextprotocol/swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) (v0.11.0) — MCP protocol
+- `MCP` from [modelcontextprotocol/swift-sdk](https://github.com/modelcontextprotocol/swift-sdk) (from 0.12.0; currently resolves to 0.12.1) — MCP protocol. Build text results with `.text(text:annotations:_meta:)`; the older `.text("…")` factory is deprecated
 - `AppStoreConnect` from [aaronsky/asc-swift](https://github.com/aaronsky/asc-swift) (from 1.7.0; currently resolves to 1.8.0) — App Store Connect API client
 
 ## Configuration

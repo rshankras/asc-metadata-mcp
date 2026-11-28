@@ -5,7 +5,7 @@ let package = Package(
     name: "asc-metadata-mcp",
     platforms: [.macOS(.v14)],
     dependencies: [
-        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.11.0"),
+        .package(url: "https://github.com/modelcontextprotocol/swift-sdk.git", from: "0.12.0"),
         .package(url: "https://github.com/aaronsky/asc-swift.git", from: "1.7.0"),
     ],
     targets: [
