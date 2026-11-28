@@ -118,7 +118,7 @@ await server.withMethodHandler(CallTool.self) { params in
     let start = Date()
     guard let handle = handlersByName[params.name] else {
         Log.error("unknown tool: \(params.name)")
-        return .init(content: [.text("Unknown tool: \(params.name)")], isError: true)
+        return .init(content: [.text(text: "Unknown tool: \(params.name)", annotations: nil, _meta: nil)], isError: true)
     }
     // Note: tool arguments are intentionally NOT logged — they can contain app
     // metadata, keywords, and other sensitive values.
@@ -129,10 +129,10 @@ await server.withMethodHandler(CallTool.self) { params in
     } catch let error as ResponseError {
         let message = ResponseErrorFormatter.format(error)
         Log.error("tool \(params.name) failed (\(elapsedMs(since: start))ms): \(message)")
-        return .init(content: [.text("Error: \(message)")], isError: true)
+        return .init(content: [.text(text: "Error: \(message)", annotations: nil, _meta: nil)], isError: true)
     } catch {
         Log.error("tool \(params.name) failed (\(elapsedMs(since: start))ms): \(error.localizedDescription)")
-        return .init(content: [.text("Error: \(error.localizedDescription)")], isError: true)
+        return .init(content: [.text(text: "Error: \(error.localizedDescription)", annotations: nil, _meta: nil)], isError: true)
     }
 }
 

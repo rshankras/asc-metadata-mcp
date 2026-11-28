@@ -244,7 +244,7 @@ Diagnostics go to **stderr** — stdout is reserved for the MCP JSON-RPC stream 
 
 ## Compatibility
 
-Built against **asc-swift 1.7.0+**.
+Built against **asc-swift 1.7.0+** and **MCP Swift SDK 0.12.0+**.
 
 ## Related
 
