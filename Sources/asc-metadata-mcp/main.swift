@@ -40,6 +40,7 @@ let registry: [(tool: Tool, handle: ToolHandler)] = [
     (GetReviewTool.tool, GetReviewTool.handle),
     (RespondToReviewTool.tool, RespondToReviewTool.handle),
     (DeleteReviewResponseTool.tool, DeleteReviewResponseTool.handle),
+    (GetCreativeAssetsTool.tool, GetCreativeAssetsTool.handle),
     (ListCustomPagesTool.tool, ListCustomPagesTool.handle),
     (CreateCustomPageTool.tool, CreateCustomPageTool.handle),
     (UpdateCustomPageTool.tool, UpdateCustomPageTool.handle),
