@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Swift MCP (Model Context Protocol) server that lets Claude Code manage the full App Store Connect lifecycle. It exposes 67 tools over stdio transport across 14 categories: metadata (10), in-app events (5), analytics/performance (4), sales/finance (2), customer reviews (4), custom product pages (5), product page optimization/A/B testing (5), in-app purchases (5), subscriptions (5), pricing/availability (4), release management (3), app configuration (3), beta testing/TestFlight (7), and webhooks (5).
+Swift MCP (Model Context Protocol) server that lets Claude Code manage the full App Store Connect lifecycle. It exposes 68 tools over stdio transport across 15 categories: metadata (10), creative assets (1), in-app events (5), analytics/performance (4), sales/finance (2), customer reviews (4), custom product pages (5), product page optimization/A/B testing (5), in-app purchases (5), subscriptions (5), pricing/availability (4), release management (3), app configuration (3), beta testing/TestFlight (7), and webhooks (5).
 
 ## Build
 
@@ -55,6 +55,9 @@ All write tools support `dryRun: true` and return old/new values for confirmatio
 - `GetReviewTool` — gets a single review with its developer response
 - `RespondToReviewTool` — creates a developer response to a review; shows review context
 - `DeleteReviewResponseTool` — deletes a developer response
+
+**Creative Assets tool:**
+- `GetCreativeAssetsTool` — read-only. apps/{id}/appStoreVersions → version localizations → `appStoreVersionLocalizations/{id}/placements` filtered to `PRODUCT_PAGE_HEADER_ASSET` and `APP_STORE_SEARCH_RESULTS_ASSET` (App Asset Library). Checks the live version and the newest one when they differ; summary status `set` / `partial` / `none` (`set` = both placed and `PARENT_APPROVED` in every locale).
 
 **Custom Product Pages tools:**
 - `ListCustomPagesTool` — lists custom product pages with versions and states

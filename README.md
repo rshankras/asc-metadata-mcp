@@ -162,6 +162,12 @@ All write tools support `dryRun: true` to preview changes before committing.
 | `update_experiment` | Update experiment settings |
 | `delete_experiment` | Delete an experiment |
 
+### Creative Assets
+
+| Tool | Description |
+|------|-------------|
+| `get_creative_assets` | Read-only: is a product page header and a search results asset (iOS 27+) placed, per locale and version, with review state |
+
 ### Custom Product Pages
 
 | Tool | Description |
